@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor's Boutique & Art Gallery — Online Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFEA;
+      --text: #1F1C18;
+      --muted: #6E675F;
+      --accent: #8B4A3B;
+      --accent-hover: #70392C;
+      --gold: #C29958;
+      --border: #E6DFD6;
+      --success: #2A6F4E;
+      --danger: #B83A3A;
+      --shadow: 0 10px 30px rgba(31, 28, 24, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-owner-on {
+      background: #23201C;
+      color: #F7D99E;
+      border-color: #23201C;
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      max-width: 1240px;
+      margin: 22px auto 12px;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(125deg, #2B211B 0%, #5B3328 55%, #8B4A3B 100%);
+      color: #FAF8F5;
+      border-radius: 24px;
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: rgba(250, 248, 245, 0.85);
+      max-width: 560px;
+      font-size: 14.5px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    /* Filter & Search Bar */
+    .controls {
+      max-width: 1240px;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .tab.active, .tab:hover {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--accent); }
+
+    /* Owner Toolbar */
+    .owner-bar {
+      max-width: 1240px;
+      margin: 0 auto 18px;
+      padding: 0 20px;
+      display: none;
+    }
+    .owner-bar.visible { display: block; }
+    .owner-bar-inner {
+      background: #23201C;
+      color: #FAF8F5;
+      padding: 12px 18px;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    /* Product Grid */
+    .grid {
+      max-width: 1240px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-img-wrap img { transform: scale(1.04); }
+
+    .cat-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .owner-card-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: none;
+      gap: 6px;
+    }
+
+    body.owner-active .owner-card-actions { display: flex; }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .icon-btn.del { color: var(--danger); }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 17, 14, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Cart Drawer Items */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item img {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="brand">
+      <div class="brand-badge">N</div>
+      <div>
+        <div class="brand-title" id="storeNameDisplay">Noor's Boutique & Art</div>
+        <div class="brand-sub">Paintings • Dresses • Jewelry • Makeup • Toys</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn" id="ownerToggleBtn" onclick="toggleOwnerMode()">Owner Mode: OFF</button>
+      <button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
+      <button class="btn" onclick="openCartModal()">Bag <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <div>
+      <h1 id="heroHeading">Handcrafted Art, Traditional Dresses & Everyday Glam</h1>
+      <p id="heroSubtext">Explore original paintings, hand-embroidered Balochi dresses, statement jewelry, beauty palettes, and gifts—curated with love.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">🎨 Original Paintings</span>
+        <span class="hero-tag">👗 Hand-Embroidered Dresses</span>
+        <span class="hero-tag">💍 Statement Jewelry</span>
+        <span class="hero-tag">💄 Makeup Kits</span>
+        <span class="hero-tag">🧸 Kids Toys</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="owner-bar" id="ownerBar">
+  <div class="owner-bar-inner">
+    <span><strong>Owner Mode Active:</strong> Click ✏️ on any item to edit price/photo, 🗑️ to delete, or update your WhatsApp order number.</span>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="openSettingsModal()">Store Settings</button>
+      <button class="btn" onclick="resetDefaultStore()">Reset Defaults</button>
+    </div>
+  </div>
+</div>
+
+<section class="controls">
+  <div class="tabs" id="categoryTabs">
+    <button class="tab active" data-cat="All">All Items</button>
+    <button class="tab" data-cat="Paintings">Paintings</button>
+    <button class="tab" data-cat="Dresses">Dresses</button>
+    <button class="tab" data-cat="Jewelry">Jewelry</button>
+    <button class="tab" data-cat="Makeup">Makeup</button>
+    <button class="tab" data-cat="Toys">Toys</button>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search paintings, dresses, jewelry..." oninput="renderProducts()" />
+  </div>
+</section>
+
+<main class="grid" id="productGrid"></main>
+
+<footer>
+  <p id="footerText">© 2026 Noor's Boutique & Art — Order directly via WhatsApp or Cash on Delivery.</p>
+</footer>
+
+<!-- Add / Edit Product Modal -->
+<div class="modal-backdrop" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="productModalTitle">Add New Product</h2>
+      <button class="btn" onclick="closeModal('productModal')">✕</button>
+    </div>
+    <form id="productForm" onsubmit="saveProduct(event)">
+      <input type="hidden" id="editProductId" />
+      <div class="form-group">
+        <label>Product Name *</label>
+        <input type="text" id="prodName" required placeholder="e.g., Sunset Canvas Painting" />
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select id="prodCategory" required>
+          <option value="Paintings">Paintings</option>
+          <option value="Dresses">Dresses</option>
+          <option value="Jewelry">Jewelry</option>
+          <option value="Makeup">Makeup</option>
+          <option value="Toys">Toys</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Price (Rs.) *</label>
+        <input type="number" id="prodPrice" required min="1" placeholder="e.g., 3500" />
+      </div>
+      <div class="form-group">
+        <label>Short Description</label>
+        <input type="text" id="prodDesc" placeholder="Size, fabric, shade, or details..." />
+      </div>
+      <div class="form-group">
+        <label>Upload Photo from Device *</label>
+        <input type="file" id="prodFile" accept="image/*" onchange="previewUploadedImage(event)" />
+        <img id="imgPreview" class="preview-img" alt="Preview" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">Save Product</button>
+    </form>
+  </div>
+</div>
+
+<!-- Store Settings Modal -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Store Settings</h2>
+      <button class="btn" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+    <form onsubmit="saveSettings(event)">
+      <div class="form-group">
+        <label>Shop Name</label>
+        <input type="text" id="setShopName" required />
+      </div>
+      <div class="form-group">
+        <label>WhatsApp Number (with country code, e.g., 923001234567)</label>
+        <input type="text" id="setWhatsapp" placeholder="923001234567" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">Save Settings</button>
+    </form>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal-backdrop" id="cartModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Your Shopping Bag</h2>
+      <button class="btn" onclick="closeModal('cartModal')">✕</button>
+    </div>
+    <div id="cartItemsList"></div>
+    <div style="margin-top:16px; display:flex; justify-content:space-between; font-weight:700; font-size:17px;">
+      <span>Total:</span>
+      <span id="cartTotal">Rs. 0</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; margin-top:14px;" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_PRODUCTS = [
+    // Paintings
+    { id: 'p1', name: 'Acrylic Paint Cans & Brushes Art Set', category: 'Paintings', price: 3500, desc: 'Vibrant studio acrylic paint set with assorted artist brushes.', image: 'images/painting-1.jpg' },
+    { id: 'p2', name: 'Mountain & Flower Meadow Oil Pastel Painting', category: 'Paintings', price: 4500, desc: 'Hand-drawn scenic landscape with blooming meadow and mountain peak.', image: 'images/painting-2.jpg' },
+    { id: 'p3', name: 'Sunset Tree Watercolor Landscape Painting', category: 'Paintings', price: 5000, desc: 'Warm golden-hour watercolor painting on textured fine art paper.', image: 'images/painting-3.jpg' },
+    { id: 'p4', name: 'Classic Mona Lisa Renaissance Portrait Painting', category: 'Paintings', price: 8500, desc: 'Timeless fine-art portrait reproduction ready for framing.', image: 'images/painting-4.jpg' },
+
+    // Dresses
+    { id: 'd1', name: 'Black & Red Hand-Embroidered Balochi Dress', category: 'Dresses', price: 12500, desc: 'Intricate traditional Balochi needlework with matching red dupatta.', image: 'images/dress-1.jpg' },
+    { id: 'd2', name: 'Crimson Red & Gold Balochi Doch Kurti', category: 'Dresses', price: 9800, desc: 'Rich crimson fabric adorned with traditional golden geometric embroidery.', image: 'images/dress-2.jpg' },
+    { id: 'd3', name: 'Ivory White Multicolor Mirror-Work Balochi Suit', category: 'Dresses', price: 11200, desc: 'Elegant ivory ensemble with vibrant mirror and thread embroidery.', image: 'images/dress-3.jpg' },
+
+    // Jewelry
+    { id: 'j1', name: 'Traditional Gold-Plated Jhumka & Chandbali Earrings Set', category: 'Jewelry', price: 2200, desc: 'Festive kundan and bead-drop jhumkas for weddings & parties.', image: 'images/jewelry-1.jpg' },
+    { id: 'j2', name: 'Vintage Antique Bronze Gemstone Pendant Necklace Collection', category: 'Jewelry', price: 1650, desc: 'Bohemian long-chain pendants set with colorful oval cabochon stones.', image: 'images/jewelry-2.jpg' },
+    { id: 'j3', name: 'Bohemian Oxidized Silver & Natural Stone Statement Necklaces', category: 'Jewelry', price: 1850, desc: 'Handcrafted tribal oxidized metal necklaces with bold natural stones.', image: 'images/jewelry-3.jpg' },
+
+    // Makeup
+    { id: 'm1', name: 'Everyday Essentials Makeup & Brush Flatlay Kit', category: 'Makeup', price: 4200, desc: 'Complete daily glow kit with lipsticks, blushes, palette & soft brushes.', image: 'images/makeup-1.jpg' },
+    { id: 'm2', name: 'Complete Bridal & Party Makeup Vanity Combo', category: 'Makeup', price: 6500, desc: 'Full-coverage foundation, lip palette, highlighters & pro brush set.', image: 'images/makeup-2.jpg' },
+    { id: 'm3', name: 'Pro Artist Eyeshadow, Contour & Brush Palette Set', category: 'Makeup', price: 5800, desc: 'Multi-shade matte & shimmer palette with blending sponges and liners.', image: 'images/makeup-3.jpg' },
+    { id: 'm4', name: 'Glam Nude Eyeshadow, Lipsticks & Lashes Box', category: 'Makeup', price: 4900, desc: 'Warm nude eyeshadow palette, matte lipsticks, blush & faux lashes.', image: 'images/makeup-4.jpg' }
+  ];
+
+  let products = JSON.parse(localStorage.getItem('store_products_v2')) || DEFAULT_PRODUCTS;
+  let settings = JSON.parse(localStorage.getItem('store_settings_v2')) || {
+    shopName: "Noor's Boutique & Art",
+    whatsapp: "923001234567"
+  };
+  let cart = [];
+  let activeCategory = 'All';
+  let ownerMode = false;
+  let currentUploadedBase64 = '';
+
+  function init() {
+    applySettings();
+    renderProducts();
+    setupTabs();
+  }
+
+  function applySettings() {
+    document.getElementById('storeNameDisplay').textContent = settings.shopName;
+    document.getElementById('footerText').textContent = `© 2026 ${settings.shopName} — Order directly via WhatsApp or Cash on Delivery.`;
+  }
+
+  function setupTabs() {
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeCategory = tab.dataset.cat;
+        renderProducts();
+      });
+    });
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById('productGrid');
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+    const filtered = products.filter(p => {
+      const matchCat = activeCategory === 'All' || p.category === activeCategory;
+      const matchQuery = p.name.toLowerCase().includes(query) || (p.desc && p.desc.toLowerCase().includes(query));
+      return matchCat && matchQuery;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="empty-state"><h3>No items in "${activeCategory}" yet</h3><p style="margin-top:6px;">Click <strong>+ Add Product</strong> at the top to upload your photo and set a price.</p></div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => `
+      <article class="card">
+        <div class="card-img-wrap">
+          <span class="cat-pill">${p.category}</span>
+          <div class="owner-card-actions">
+            <button class="icon-btn" title="Edit" onclick="editProduct('${p.id}')">✏️</button>
+            <button class="icon-btn del" title="Delete" onclick="deleteProduct('${p.id}')">🗑️</button>
+          </div>
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">${p.name}</h3>
+            <p class="card-desc">${p.desc || ''}</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">Rs. ${Number(p.price).toLocaleString()}</span>
+            <button class="btn btn-primary" onclick="addToCart('${p.id}')">Add to Bag</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function toggleOwnerMode() {
+    ownerMode = !ownerMode;
+    document.body.classList.toggle('owner-active', ownerMode);
+    const btn = document.getElementById('ownerToggleBtn');
+    const bar = document.getElementById('ownerBar');
+    btn.textContent = ownerMode ? 'Owner Mode: ON' : 'Owner Mode: OFF';
+    btn.classList.toggle('btn-owner-on', ownerMode);
+    bar.classList.toggle('visible', ownerMode);
+  }
+
+  function openProductModal(id = null) {
+    document.getElementById('productForm').reset();
+    document.getElementById('editProductId').value = '';
+    const preview = document.getElementById('imgPreview');
+    preview.style.display = 'none';
+    currentUploadedBase64 = '';
+    document.getElementById('productModalTitle').textContent = 'Add New Product';
+    document.getElementById('prodFile').required = true;
+    document.getElementById('productModal').classList.add('open');
+  }
+
+  function editProduct(id) {
+    const p = products.find(item => item.id === id);
+    if (!p) return;
+    document.getElementById('editProductId').value = p.id;
+    document.getElementById('prodName').value = p.name;
+    document.getElementById('prodCategory').value = p.category;
+    document.getElementById('prodPrice').value = p.price;
+    document.getElementById('prodDesc').value = p.desc || '';
+    const preview = document.getElementById('imgPreview');
+    preview.src = p.image;
+    preview.style.display = 'block';
+    currentUploadedBase64 = p.image;
+    document.getElementById('prodFile').required = false;
+    document.getElementById('productModalTitle').textContent = 'Edit Product';
+    document.getElementById('productModal').classList.add('open');
+  }
+
+  function previewUploadedImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      currentUploadedBase64 = e.target.result;
+      const preview = document.getElementById('imgPreview');
+      preview.src = currentUploadedBase64;
+      preview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveProduct(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editProductId').value;
+    const name = document.getElementById('prodName').value.trim();
+    const category = document.getElementById('prodCategory').value;
+    const price = Number(document.getElementById('prodPrice').value);
+    const desc = document.getElementById('prodDesc').value.trim();
+
+    if (editId) {
+      const idx = products.findIndex(p => p.id === editId);
+      if (idx > -1) {
+        products[idx] = { ...products[idx], name, category, price, desc, image: currentUploadedBase64 || products[idx].image };
+      }
+    } else {
+      products.unshift({
+        id: 'item_' + Date.now(),
+        name,
+        category,
+        price,
+        desc,
+        image: currentUploadedBase64
+      });
+    }
+
+    localStorage.setItem('store_products_v2', JSON.stringify(products));
+    closeModal('productModal');
+    renderProducts();
+  }
+
+  function deleteProduct(id) {
+    if (!confirm('Remove this product from your store?')) return;
+    products = products.filter(p => p.id !== id);
+    localStorage.setItem('store_products_v2', JSON.stringify(products));
+    renderProducts();
+  }
+
+  function resetDefaultStore() {
+    if (!confirm('Reset store items back to the original saved catalog?')) return;
+    localStorage.removeItem('store_products_v2');
+    products = [...DEFAULT_PRODUCTS];
+    renderProducts();
+  }
+
+  function openSettingsModal() {
+    document.getElementById('setShopName').value = settings.shopName;
+    document.getElementById('setWhatsapp').value = settings.whatsapp;
+    document.getElementById('settingsModal').classList.add('open');
+  }
+
+  function saveSettings(e) {
+    e.preventDefault();
+    settings.shopName = document.getElementById('setShopName').value.trim();
+    settings.whatsapp = document.getElementById('setWhatsapp').value.trim();
+    localStorage.setItem('store_settings_v2', JSON.stringify(settings));
+    applySettings();
+    closeModal('settingsModal');
+  }
+
+  function addToCart(id) {
+    const p = products.find(item => item.id === id);
+    if (!p) return;
+    const existing = cart.find(c => c.id === id);
+    if (existing) existing.qty += 1;
+    else cart.push({ ...p, qty: 1 });
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cartCount').textContent = totalQty;
+  }
+
+  function openCartModal() {
+    const list = document.getElementById('cartItemsList');
+    if (cart.length === 0) {
+      list.innerHTML = '<p style="color:var(--muted); padding:16px 0;">Your shopping bag is empty.</p>';
+      document.getElementById('cartTotal').textContent = 'Rs. 0';
+    } else {
+      let total = 0;
+      list.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}" />
+            <div style="flex:1;">
+              <div style="font-weight:600; font-size:13.5px;">${item.name}</div>
+              <div style="font-size:12px; color:var(--muted);">Rs. ${item.price.toLocaleString()} × ${item.qty}</div>
+            </div>
+            <button class="btn" onclick="removeFromCart(${idx})">Remove</button>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotal').textContent = 'Rs. ' + total.toLocaleString();
+    }
+    document.getElementById('cartModal').classList.add('open');
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+    openCartModal();
+  }
+
+  function checkoutWhatsApp() {
+    if (cart.length === 0) return;
+    let total = 0;
+    const lines = cart.map(item => {
+      total += item.price * item.qty;
+      return `• ${item.name} (x${item.qty}) - Rs. ${(item.price * item.qty).toLocaleString()}`;
+    });
+    const text = `Hello ${settings.shopName}! I would like to place an order:
+
+${lines.join('
+')}
+
+Total: Rs. ${total.toLocaleString()}`;
+    const phone = settings.whatsapp.replace(/[^0-9]/g, '');
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  init();
+</script>
+</body>
+</html>
